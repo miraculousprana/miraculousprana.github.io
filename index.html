@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Miraculous Prana</title>
+<meta name="claude:search" content="Website for Miraculous Prana, a pranic healing practice in Kolkata led by Monika Dugar. Visitors read how energy healing sessions work, browse healing sessions, flip through real client messages in a rotating gallery and send a booking request on WhatsApp. Ivory, gold and charcoal design with a lotus emblem.">
 <meta name="description" content="Gentle, non-touch pranic healing with Monika Dugar. In person or at a distance.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Jost:wght@400;500;600&display=swap">
@@ -23,6 +24,7 @@
   --shadow:0 1px 2px rgba(43,45,50,.05),0 10px 30px -12px rgba(43,45,50,.18);
   --wa:#1E7F55;
   --disc:transparent;   /* emblem backing: none on ivory */
+  --night:#24252B; --night-ink:#F1EBDD; --night-soft:#B9B2A4;  /* charcoal band for client messages */
 
   --f-display:"Marcellus","Trajan Pro","Cinzel",Georgia,serif;
   --f-voice:"Cormorant Garamond","Cormorant",Garamond,Georgia,serif;
@@ -37,7 +39,7 @@
   --gold:#D8B871; --gold-bright:#E6C67E; --glow:#F6DE9E;
   --line:rgba(216,184,113,.28);
   --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 30px -12px rgba(0,0,0,.6);
-  --wa:#3DBE85; --disc:#F3EFE5;
+  --wa:#3DBE85; --disc:#F3EFE5; --night:#0D0D10; --night-ink:#F1EBDD; --night-soft:#ABA496;
   color-scheme:dark;
 }}
 :root[data-theme="dark"]{
@@ -46,7 +48,7 @@
   --gold:#D8B871; --gold-bright:#E6C67E; --glow:#F6DE9E;
   --line:rgba(216,184,113,.28);
   --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 30px -12px rgba(0,0,0,.6);
-  --wa:#3DBE85; --disc:#F3EFE5;
+  --wa:#3DBE85; --disc:#F3EFE5; --night:#0D0D10; --night-ink:#F1EBDD; --night-soft:#ABA496;
   color-scheme:dark;
 }
 
@@ -81,7 +83,7 @@ nav.links{display:flex;gap:26px;align-items:center}
 nav.links a{text-decoration:none;font-size:.92rem;color:var(--ink-soft);letter-spacing:.03em}
 nav.links a:hover{color:var(--ink)}
 .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;font:500 .85rem var(--f-body);cursor:pointer}
-@media (max-width:860px){
+@media (max-width:1020px){
   nav.links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);border-bottom:1px solid var(--line);padding-block:8px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
   nav.links.open{display:flex}
   nav.links a{padding:12px 0;border-bottom:1px solid var(--line);font-size:1rem}
@@ -253,6 +255,7 @@ footer{background:var(--paper-2);border-top:1px solid var(--line);padding-block:
       <a href="#prana">Pranic healing</a>
       <a href="#healing">Healing sessions</a>
       <a href="#monika">About Monika</a>
+      <a href="#kind-words">Kind words</a>
       <a href="#faq">Questions</a>
       <a href="#book" class="btn btn-gold">Book a session</a>
     </nav>
@@ -353,6 +356,86 @@ footer{background:var(--paper-2);border-top:1px solid var(--line);padding-block:
     </div>
   </section>
 
+  <section id="kind-words" class="kw" aria-labelledby="kw-title">
+    <style>
+      .kw{background:var(--night);color:var(--night-ink);overflow:hidden;position:relative}
+      .kw::before{content:"";position:absolute;inset:-20% -10% auto;height:70%;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--gold-bright) 22%,transparent),transparent 65%);pointer-events:none}
+      .kw .wrap{position:relative}
+      .kw .eyebrow{color:var(--gold-bright)}
+      .kw h2{font-size:var(--step-3);color:var(--night-ink)}
+      .kw-intro{color:var(--night-soft);max-width:56ch}
+      .kw-stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:center;margin-top:44px}
+      @media (max-width:860px){.kw-stage{grid-template-columns:1fr}.kw-say{order:2}}
+      .kw-say{min-width:0;display:flex;flex-direction:column;gap:18px}
+      .kw-mark{font-family:var(--f-voice);font-size:5.5rem;line-height:.5;color:var(--gold-bright);height:34px}
+      .kw-q{font-family:var(--f-voice);font-style:italic;font-weight:500;font-size:clamp(1.35rem,2.6vw,1.85rem);line-height:1.35;min-height:6.8em;transition:opacity .45s,transform .45s}
+      .kw-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;transition:opacity .45s}
+      .kw-who{font-family:var(--f-display);font-size:1.15rem;color:var(--gold-bright)}
+      .kw-tag{font-size:.8rem;border:1px solid color-mix(in srgb,var(--gold-bright) 45%,transparent);border-radius:999px;padding:4px 12px;color:var(--night-ink)}
+      .kw-via{font-size:.8rem;color:var(--night-soft)}
+      .kw.swap .kw-q{opacity:0;transform:translateY(8px)}
+      .kw.swap .kw-meta{opacity:0}
+      .kw-ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+      .kw-ctrl button{width:46px;height:46px;border-radius:50%;border:1px solid color-mix(in srgb,var(--gold-bright) 50%,transparent);background:transparent;color:var(--night-ink);cursor:pointer;display:grid;place-items:center;font-size:1.1rem}
+      .kw-ctrl button:hover{border-color:var(--gold-bright);color:var(--gold-bright)}
+      .kw-count{font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--night-soft);margin-left:6px}
+      .kw-bar{height:2px;background:color-mix(in srgb,var(--night-ink) 14%,transparent);border-radius:2px;overflow:hidden;max-width:320px}
+      .kw-bar i{display:block;height:100%;width:0;background:var(--gold-bright)}
+      .kw-reel{min-width:0;position:relative}
+      .kw-track{display:flex;gap:clamp(8px,2vw,18px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block:28px 34px;padding-inline:calc(50% - var(--cw)/2);--cw:clamp(190px,24vw,270px);perspective:1100px;outline:none}
+      .kw-track::-webkit-scrollbar{display:none}
+      @media (max-width:860px){.kw-track{--cw:min(64vw,260px)}}
+      .kw-card{flex:0 0 var(--cw);scroll-snap-align:center;aspect-ratio:9/16;max-width:100%;border-radius:24px;padding:7px;background:linear-gradient(160deg,color-mix(in srgb,var(--gold-bright) 70%,transparent),color-mix(in srgb,var(--gold) 25%,transparent) 40%,color-mix(in srgb,var(--gold-bright) 55%,transparent));border:0;cursor:zoom-in;position:relative;will-change:transform;transform-origin:50% 50%;box-shadow:0 24px 50px -24px rgba(0,0,0,.8)}
+      .kw-card img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:18px;display:block;background:#111}
+      .kw-card span{position:absolute;left:7px;right:7px;bottom:7px;border-radius:0 0 18px 18px;padding:40px 14px 12px;background:linear-gradient(transparent,rgba(10,10,12,.88));color:#F3EDE0;font-size:.78rem;text-align:left;opacity:0;transition:opacity .3s}
+      .kw-card.on span{opacity:1}
+      .kw-hint{text-align:center;font-size:.8rem;color:var(--night-soft);margin-top:-14px}
+      .kw-note{margin-top:40px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--night-ink) 14%,transparent);font-size:.82rem;color:var(--night-soft);max-width:80ch}
+      dialog.kw-box{border:0;padding:0;background:transparent;max-width:min(560px,94vw);width:100%;max-height:94vh;color:#F3EDE0;overflow:visible}
+      dialog.kw-box::backdrop{background:rgba(12,12,14,.88);backdrop-filter:blur(4px)}
+      .kw-box figure{margin:0;display:flex;flex-direction:column;gap:12px;max-height:94vh}
+      .kw-box .shot{overflow-y:auto;border-radius:16px;border:1px solid rgba(201,165,90,.6);max-height:calc(94vh - 80px);background:#111}
+      .kw-box .shot img{display:block;width:100%;height:auto}
+      .kw-box figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.9rem}
+      .kw-box figcaption b{font-family:var(--f-display);font-weight:400;color:#E6C67E;font-size:1.05rem}
+      .kw-box .nav{display:flex;gap:8px}
+      .kw-box button{min-width:44px;height:44px;border-radius:999px;border:1px solid rgba(230,198,126,.55);background:rgba(20,20,24,.7);color:#F3EDE0;cursor:pointer;font:500 .9rem var(--f-body);padding:0 14px}
+      .kw-box button:hover{border-color:#E6C67E}
+    </style>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Kind words</p>
+        <h2 id="kw-title">In their own words</h2>
+        <p class="kw-intro">Messages that clients and their families sent Monika on WhatsApp and email after their healing sessions. Tap any message to read it in full.</p>
+      </div>
+      <div class="kw-stage">
+        <div class="kw-say" aria-live="polite">
+          <div class="kw-mark" aria-hidden="true">“</div>
+          <p class="kw-q" id="kwQ"></p>
+          <div class="kw-meta"><span class="kw-who" id="kwWho"></span><span class="kw-tag" id="kwTag"></span><span class="kw-via" id="kwVia"></span></div>
+          <div class="kw-ctrl">
+            <button type="button" id="kwPrev" aria-label="Previous message">←</button>
+            <button type="button" id="kwNext" aria-label="Next message">→</button>
+            <button type="button" id="kwPlay" aria-label="Pause the slideshow" aria-pressed="false">❚❚</button>
+            <span class="kw-count" id="kwCount"></span>
+          </div>
+          <div class="kw-bar" aria-hidden="true"><i id="kwBar"></i></div>
+        </div>
+        <div class="kw-reel">
+          <div class="kw-track" id="kwTrack" tabindex="0" aria-label="Client messages. Use the arrow keys to move between them."></div>
+          <p class="kw-hint">Swipe or use the arrows · tap a message to open it</p>
+        </div>
+      </div>
+      <p class="kw-note">These are real messages, shown with phone numbers, addresses and profile photos hidden. Every experience is personal and results differ from person to person. These messages are not medical evidence, and pranic healing works alongside medical care, never in place of it.</p>
+    </div>
+    <dialog class="kw-box" id="kwBox" aria-label="Client message">
+      <figure>
+        <div class="shot"><img id="kwBig" alt=""></div>
+        <figcaption><b id="kwBigWho"></b><span class="nav"><button type="button" id="kwBPrev" aria-label="Previous message">←</button><button type="button" id="kwBNext" aria-label="Next message">→</button><button type="button" id="kwClose">Close</button></span></figcaption>
+      </figure>
+    </dialog>
+  </section>
+
   <section id="book" class="band">
     <div class="wrap">
       <div class="sec-head measure">
@@ -444,6 +527,7 @@ footer{background:var(--paper-2);border-top:1px solid var(--line);padding-block:
           <li><a href="#prana">Pranic healing</a></li>
           <li><a href="#healing">Healing sessions</a></li>
           <li><a href="#monika">About Monika</a></li>
+          <li><a href="#kind-words">Kind words</a></li>
           <li><a href="#faq">Questions</a></li>
           <li><a href="#book">Book a session</a></li>
         </ul>
@@ -636,5 +720,149 @@ update();
 })();
 </script>
 
+<script>
+{
+  const KIND = [
+    {who:"Satwik B., Mohali", tag:"Stomach pain & diarrhoea", via:"WhatsApp", q:"Third day my pain reduced around 50 percent and there was a significant change in my condition… And after 6 days I was completely fine."},
+    {who:"Abhijeet B.", tag:"Lower back pain & stiffness", via:"Email", q:"Almost 60-65 percent relieved in problem after 1st healing… now I can bend down and do my daily work nicely."},
+    {who:"Moni B.", tag:"Muscle & nerve pain", via:"Email", q:"After 2nd healing, almost 75 percent problem was relieved. After 3rd healing, full relieved in problem."},
+    {who:"Shaurya's parent, Kolkata", tag:"Fever, cough & cold", via:"WhatsApp", q:"After 1-2 healing he could recovered and no fever and he is able to sleep… after 3-4 healing his cough n cold almost nil and he feel energetic."},
+    {who:"Mahitha, Bangalore", tag:"Allergic rash & itching", via:"Email", q:"5th Healing: Itching reduced 75%, and swelling reduced completely. 8th Healing: Rash and Itching went away completely."},
+    {who:"The family of M. P. Kedia", tag:"Support during a hospital stay", via:"WhatsApp", q:"Her care, dedication, and healing touch made a real difference in this difficult time. Thank you from the bottom of our hearts."},
+    {who:"Sunita G., mother", tag:"Focus & confidence", via:"WhatsApp", q:"She is now able to concentrate much better on her studies, her thinking has become more positive, and she appears calmer and more confident."},
+    {who:"Sunita G., wife", tag:"Appetite, anxiety & stress", via:"WhatsApp", q:"His appetite has come back, he is eating well… he feels much calmer, happier, and more balanced now."},
+    {who:"Neha C., mother", tag:"Tummy ache", via:"WhatsApp", q:"After about 10 healing Sourish is feeling well now. Thank you Monica for this healing."},
+    {who:"Rahim S., father", tag:"Fever & chest congestion", via:"Email", q:"My son is completely fine now. His chest congestion has gone and there is no more fever and body aches. God bless you."},
+    {who:"Palak B., mother", tag:"Cough, cold & chest congestion", via:"Email", q:"I truly appreciate the holistic approach and the personal attention you offered."},
+    {who:"Neha C.", tag:"Low energy & fatigue", via:"WhatsApp", q:"After first healing session I started feeling better… Thank you Monika for helping me heal."},
+    {who:"Kiante's parent", tag:"Food poisoning", via:"Email", q:"Thank you so so much for doing the healings on him. I pray that God blesses you abundantly."},
+    {who:"Sandhya C., mother", tag:"Tiredness & weakness", via:"WhatsApp", q:"With her regular and effective healings my daughter got completely healed. Her energy levels are back."},
+    {who:"Shilpa G.", tag:"Shoulder pain", via:"Email", q:"Later the pain kept decreasing. Now I am free from pain."},
+    {who:"A client in Kenya", tag:"Neck & shoulder pain", via:"WhatsApp", q:"Good evening. Atma Namaste. I am a lot better. I would say 90% better."}
+  ];
+  const $ = id => document.getElementById(id);
+  const sec = $("kind-words"), track = $("kwTrack"), box = $("kwBox");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const DWELL = 5200;
+  const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+  track.innerHTML = KIND.map((k, i) => `<button type="button" class="kw-card" data-i="${i}" aria-label="Open message from ${esc(k.who)}">
+    <img src="feedback-${String(i + 1).padStart(2, "0")}.jpg" alt="${esc(k.via)} message from ${esc(k.who)} about ${esc(k.tag.toLowerCase())}" loading="${i < 4 ? "eager" : "lazy"}" decoding="async">
+    <span>${esc(k.tag)}</span></button>`).join("");
+  const cards = [...track.children];
+  let active = -1, playing = !reduce, t0 = performance.now(), visible = false, hold = false;
+
+  function show(i) {
+    if (i === active) return;
+    active = i;
+    const k = KIND[i];
+    cards.forEach((c, j) => c.classList.toggle("on", j === i));
+    $("kwCount").textContent = `${i + 1} of ${KIND.length}`;
+    const fill = () => { $("kwQ").textContent = k.q; $("kwWho").textContent = k.who; $("kwTag").textContent = k.tag; $("kwVia").textContent = "via " + k.via; sec.classList.remove("swap"); };
+    if (reduce || !$("kwQ").textContent) fill(); else { sec.classList.add("swap"); setTimeout(fill, 260); }
+  }
+  function go(i, smooth = true) {
+    i = (i + KIND.length) % KIND.length;
+    const c = cards[i];
+    track.scrollTo({ left: c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2, behavior: smooth && !reduce ? "smooth" : "auto" });
+    t0 = performance.now();
+  }
+  function shape() {
+    const mid = track.scrollLeft + track.clientWidth / 2;
+    let best = 0, bestD = Infinity;
+    cards.forEach((c, j) => {
+      const step = c.offsetWidth + 16;
+      const d = (c.offsetLeft + c.offsetWidth / 2 - mid) / step;
+      const a = Math.min(Math.abs(d), 3);
+      if (a < bestD) { bestD = a; best = j; }
+      c.style.transform = reduce ? "" : `rotateY(${Math.max(-2, Math.min(2, d)) * -20}deg) scale(${1 - Math.min(a, 2) * 0.13})`;
+      c.style.opacity = String(1 - Math.min(a, 2.5) * 0.3);
+      c.style.zIndex = String(10 - Math.round(a));
+    });
+    show(best);
+  }
+  let raf = 0;
+  track.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; shape(); }); }, { passive: true });
+  addEventListener("resize", () => { go(active, false); shape(); });
+
+  track.addEventListener("click", e => {
+    const c = e.target.closest(".kw-card"); if (!c) return;
+    const i = +c.dataset.i;
+    if (i !== active) { go(i); return; }
+    openBox(i);
+  });
+  track.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); go(active + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(active - 1); }
+  });
+  $("kwPrev").addEventListener("click", () => go(active - 1));
+  $("kwNext").addEventListener("click", () => go(active + 1));
+  function setPlay(p) {
+    playing = p; t0 = performance.now();
+    $("kwPlay").textContent = p ? "❚❚" : "▶";
+    $("kwPlay").setAttribute("aria-label", p ? "Pause the slideshow" : "Play the slideshow");
+    $("kwPlay").setAttribute("aria-pressed", String(!p));
+    if (!p) $("kwBar").style.width = "0";
+  }
+  $("kwPlay").addEventListener("click", () => setPlay(!playing));
+  setPlay(playing);
+
+  /* pause while the visitor is reading or touching */
+  const stage = sec.querySelector(".kw-stage");
+  stage.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") hold = true; });
+  stage.addEventListener("pointerleave", () => { hold = false; t0 = performance.now(); });
+  track.addEventListener("pointerdown", () => { hold = true; });
+  track.addEventListener("pointerup", () => setTimeout(() => { hold = false; t0 = performance.now(); }, 4000));
+  stage.addEventListener("focusin", () => { hold = true; });
+  stage.addEventListener("focusout", () => { hold = false; t0 = performance.now(); });
+  const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; t0 = performance.now(); }, { threshold: 0.3 });
+  io.observe(track);
+
+  function tick(now) {
+    const paused = !playing || hold || !visible || document.hidden || box.open;
+    if (paused) t0 = now - ((parseFloat($("kwBar").style.width) || 0) / 100) * DWELL;
+    else {
+      const p = (now - t0) / DWELL;
+      $("kwBar").style.width = Math.min(100, p * 100) + "%";
+      if (p >= 1) { $("kwBar").style.width = "0"; go(active + 1); }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* full-size viewer */
+  let boxI = 0;
+  function fillBox(i) {
+    boxI = (i + KIND.length) % KIND.length;
+    const k = KIND[boxI];
+    $("kwBig").src = `feedback-${String(boxI + 1).padStart(2, "0")}.jpg`;
+    $("kwBig").alt = `${k.via} message from ${k.who} about ${k.tag.toLowerCase()}`;
+    $("kwBigWho").textContent = `${k.who} · ${k.tag}`;
+    box.querySelector(".shot").scrollTop = 0;
+  }
+  function openBox(i) {
+    fillBox(i);
+    if (typeof box.showModal === "function") box.showModal(); else box.setAttribute("open", "");
+  }
+  function closeBox() { if (box.open) box.close ? box.close() : box.removeAttribute("open"); go(boxI, false); }
+  $("kwClose").addEventListener("click", closeBox);
+  $("kwBPrev").addEventListener("click", () => fillBox(boxI - 1));
+  $("kwBNext").addEventListener("click", () => fillBox(boxI + 1));
+  box.addEventListener("click", e => { if (e.target === box) closeBox(); });
+  box.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") fillBox(boxI + 1);
+    if (e.key === "ArrowLeft") fillBox(boxI - 1);
+  });
+  box.addEventListener("close", () => go(boxI, false));
+  let sx = null;
+  box.addEventListener("pointerdown", e => { sx = e.clientX; });
+  box.addEventListener("pointerup", e => {
+    if (sx === null) return;
+    const dx = e.clientX - sx; sx = null;
+    if (Math.abs(dx) > 60) fillBox(boxI + (dx < 0 ? 1 : -1));
+  });
+
+  requestAnimationFrame(() => { go(0, false); shape(); requestAnimationFrame(tick); });
+}
+</script>
 </body>
 </html>
