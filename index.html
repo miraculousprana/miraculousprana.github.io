@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Miraculous Prana</title>
-<meta name="claude:search" content="Website for Miraculous Prana, a pranic healing practice in Kolkata led by Monika Dugar. Visitors read how energy healing sessions work, browse healing sessions, look through yoga and meditation photos and a video, flip through real client messages in a rotating gallery and send a booking request on WhatsApp. Ivory, gold and charcoal design with a lotus emblem.">
+<meta name="claude:search" content="Website for Miraculous Prana, a pranic healing practice in Kolkata led by Monika Dugar. Visitors read how energy healing sessions work, browse healing sessions, watch a slideshow of yoga and meditation photos and a video, flip through real client messages in a rotating gallery and send a booking request on WhatsApp. Ivory, gold and charcoal design with a lotus emblem.">
 <meta name="description" content="Gentle, non-touch pranic healing with Monika Dugar. In person or at a distance.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Jost:wght@400;500;600&display=swap">
@@ -361,27 +361,37 @@ footer{background:var(--paper-2);border-top:1px solid var(--line);padding-block:
     <style>
       .pg .sec-head h2{font-size:var(--step-3)}
       .pg-intro{color:var(--ink-soft);max-width:58ch}
-      .pg .chips{justify-content:flex-start;margin-top:26px}
-      .pg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));grid-auto-rows:180px;grid-auto-flow:dense;gap:12px;margin-top:26px}
-      @media (max-width:560px){.pg-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:140px;gap:8px}}
-      .pg-t{position:relative;overflow:hidden;border-radius:var(--r);border:0;padding:0;cursor:zoom-in;background:var(--paper);box-shadow:var(--shadow);text-align:left;color:#fff;animation:pgIn .6s ease both}
-      .pg-t.w{grid-column:span 2}.pg-t.t{grid-row:span 2}.pg-t.b{grid-column:span 2;grid-row:span 2}
-      .pg-t img,.pg-t video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-      .pg-t img{animation:kb var(--kd,18s) ease-in-out infinite alternate;transform-origin:var(--ko,50% 50%)}
-      @keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.16) translate(var(--kx,0),var(--ky,0))}}
-      @keyframes pgIn{from{opacity:.35;transform:translateY(10px)}to{opacity:1;transform:none}}
-      .pg-t::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold-bright) 40%,transparent);transition:box-shadow .3s;pointer-events:none}
-      .pg-t:hover::after,.pg-t:focus-visible::after{box-shadow:inset 0 0 0 2px var(--gold-bright)}
-      .pg-cap{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(16,14,12,.78));display:flex;flex-direction:column;gap:2px;transform:translateY(6px);opacity:.92;transition:transform .3s,opacity .3s}
-      .pg-t:hover .pg-cap,.pg-t:focus-visible .pg-cap{transform:none;opacity:1}
-      .pg-cap b{font-family:var(--f-display);font-weight:400;font-size:1rem;line-height:1.25;color:#fff}
-      .pg-cap small{font-size:.72rem;letter-spacing:.08em;color:#EED9A6}
-      @media (max-width:560px){.pg-cap{padding:26px 10px 8px}.pg-cap b{font-size:.85rem}.pg-cap small{display:none}.pg-t.b .pg-cap small{display:block}}
-      .pg-play{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:8px;background:rgba(16,14,12,.6);border:1px solid rgba(238,217,166,.6);border-radius:999px;padding:7px 14px 7px 10px;font-size:.8rem;color:#F6EBD0;backdrop-filter:blur(4px)}
-      .pg-play i{width:0;height:0;border-left:9px solid #EED9A6;border-top:6px solid transparent;border-bottom:6px solid transparent}
-      .pg-note{margin-top:22px;font-size:.82rem;color:var(--ink-soft)}
-      .pg-t[hidden]{display:none}
-      @media (prefers-reduced-motion:reduce){.pg-t,.pg-t img{animation:none}}
+      .pg-show{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,3fr);gap:clamp(18px,3vw,36px);align-items:end;margin-top:36px}
+      @media (max-width:860px){.pg-show{grid-template-columns:1fr}}
+      .pg-stage{position:relative;aspect-ratio:16/10;max-width:100%;border-radius:20px;overflow:hidden;background:#141210;box-shadow:var(--shadow);outline:1px solid color-mix(in srgb,var(--gold-bright) 45%,transparent);outline-offset:6px;cursor:zoom-in}
+      @media (max-width:560px){.pg-stage{aspect-ratio:4/3;outline-offset:4px}}
+      .pg-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease;pointer-events:none}
+      .pg-slide.on{opacity:1;pointer-events:auto}
+      .pg-slide .bg{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(26px) saturate(1.1) brightness(.55)}
+      .pg-slide .fg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scale(1.025);transition:transform 1.6s ease}
+      .pg-slide.on .fg{transform:none}
+      .pg-sound{position:absolute;top:14px;right:14px;z-index:3;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(238,217,166,.6);background:rgba(16,14,12,.6);color:#F6EBD0;font:500 .82rem var(--f-body);cursor:pointer;backdrop-filter:blur(4px)}
+      .pg-sound[hidden]{display:none}
+      .pg-side{display:flex;flex-direction:column;gap:14px;min-width:0;padding-bottom:6px}
+      .pg-theme{font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+      .pg-title{font-family:var(--f-display);font-size:var(--step-2);line-height:1.2;color:var(--ink);min-height:2.4em;transition:opacity .5s}
+      .pg.swap .pg-title,.pg.swap .pg-theme{opacity:0}
+      .pg-theme{transition:opacity .5s}
+      .pg-num{font-family:var(--f-voice);font-style:italic;font-size:1.25rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+      .pg-ctrl{display:flex;gap:10px;align-items:center}
+      .pg-ctrl button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:1.05rem;display:grid;place-items:center}
+      .pg-ctrl button:hover{border-color:var(--gold)}
+      .pg-bar{height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+      .pg-bar i{display:block;height:100%;width:0;background:var(--gold)}
+      .pg-strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 2px 8px;margin-top:22px;scrollbar-width:thin}
+      .pg-th{flex:0 0 auto;width:clamp(92px,12vw,128px);aspect-ratio:3/2;max-width:100%;scroll-snap-align:start;border:0;padding:0;border-radius:10px;overflow:hidden;cursor:pointer;position:relative;opacity:.55;transition:opacity .3s,transform .3s;background:var(--paper)}
+      .pg-th img{width:100%;height:100%;object-fit:cover;display:block}
+      .pg-th:hover{opacity:.85}
+      .pg-th.on{opacity:1;transform:translateY(-4px);box-shadow:0 0 0 2px var(--gold-bright),0 8px 18px -10px rgba(0,0,0,.5)}
+      .pg-th .v{position:absolute;inset:0;display:grid;place-items:center}
+      .pg-th .v::before{content:"";width:0;height:0;border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+      .pg-note{margin-top:14px;font-size:.82rem;color:var(--ink-soft)}
+      @media (prefers-reduced-motion:reduce){.pg-slide,.pg-slide .fg{transition:none}}
       dialog.kw-box.pg-box{max-width:min(1100px,94vw)}
       dialog.kw-box.pg-box .shot{overflow:hidden;background:#0c0c0e}
       dialog.kw-box.pg-box .shot img,dialog.kw-box.pg-box .shot video{display:block;width:100%;height:100%;object-fit:contain}
@@ -390,11 +400,27 @@ footer{background:var(--paper-2);border-top:1px solid var(--line);padding-block:
       <div class="sec-head">
         <p class="eyebrow">Yoga &amp; meditation</p>
         <h2 id="pg-title">Moments from our sessions</h2>
-        <p class="pg-intro">Group meditations, yoga and breathing practice, and healing workshops. Choose a theme, or tap any picture to see it full size.</p>
+        <p class="pg-intro">Group meditations, yoga and breathing practice, and healing workshops. Let the pictures play, or pick one from the strip below.</p>
       </div>
-      <div class="chips" role="group" aria-label="Show photos by theme" id="pgChips"></div>
-      <div class="pg-grid" id="pgGrid"></div>
-      <p class="pg-note">Photos and video from Monika's group sessions and workshops.</p>
+      <div class="pg-show">
+        <div class="pg-stage" id="pgStage" role="region" aria-roledescription="slideshow" aria-label="Session photos and video">
+          <button type="button" class="pg-sound" id="pgSound" hidden>Sound on</button>
+        </div>
+        <div class="pg-side" aria-live="polite">
+          <div class="orn" style="width:120px"><i></i></div>
+          <p class="pg-theme" id="pgTheme"></p>
+          <p class="pg-title" id="pgTitle"></p>
+          <p class="pg-num" id="pgNum"></p>
+          <div class="pg-ctrl">
+            <button type="button" id="pgPrev" aria-label="Previous picture">←</button>
+            <button type="button" id="pgNext" aria-label="Next picture">→</button>
+            <button type="button" id="pgPlay" aria-label="Pause the slideshow">❚❚</button>
+          </div>
+          <div class="pg-bar" aria-hidden="true"><i id="pgBar"></i></div>
+        </div>
+      </div>
+      <div class="pg-strip" id="pgStrip" role="group" aria-label="Choose a picture"></div>
+      <p class="pg-note">Photos and video from Monika's group sessions and workshops. Tap the large picture to see it full size.</p>
     </div>
     <dialog class="kw-box pg-box" id="pgBox" aria-label="Photo viewer">
       <figure>
@@ -430,8 +456,9 @@ footer{background:var(--paper-2);border-top:1px solid var(--line);padding-block:
       .kw-bar{height:2px;background:color-mix(in srgb,var(--night-ink) 14%,transparent);border-radius:2px;overflow:hidden;max-width:320px}
       .kw-bar i{display:block;height:100%;width:0;background:var(--gold-bright)}
       .kw-reel{min-width:0;position:relative}
-      .kw-track{display:flex;gap:clamp(8px,2vw,18px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block:28px 34px;padding-inline:calc(50% - var(--cw)/2);--cw:clamp(190px,24vw,270px);perspective:1100px;outline:none}
+      .kw-track{display:flex;--gap:clamp(8px,2vw,18px);gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block:28px 34px;--cw:clamp(190px,24vw,270px);perspective:1100px;outline:none}
       .kw-track::-webkit-scrollbar{display:none}
+      .kw-track::before,.kw-track::after{content:"";flex:0 0 max(0px,calc(50% - var(--cw)/2 - var(--gap)))}
       @media (max-width:860px){.kw-track{--cw:min(64vw,260px)}}
       .kw-card{flex:0 0 var(--cw);scroll-snap-align:center;aspect-ratio:9/16;max-width:100%;border-radius:24px;padding:7px;background:linear-gradient(160deg,color-mix(in srgb,var(--gold-bright) 70%,transparent),color-mix(in srgb,var(--gold) 25%,transparent) 40%,color-mix(in srgb,var(--gold-bright) 55%,transparent));border:0;cursor:zoom-in;position:relative;will-change:transform;transform-origin:50% 50%;box-shadow:0 24px 50px -24px rgba(0,0,0,.8)}
       .kw-card img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:18px;display:block;background:#111}
@@ -817,12 +844,15 @@ update();
     track.scrollLeft = leftOf(cards[i]);
     requestAnimationFrame(() => { track.style.scrollSnapType = ""; shape(); });
   }
-  let guard = 0;
+  let guard = 0, lockUntil = 0;
   function go(i, smooth = true) {
     const wrap = (i >= KIND.length && active === KIND.length - 1) || (i < 0 && active === 0);
     i = (i + KIND.length) % KIND.length;
     t0 = performance.now();
     clearTimeout(guard);
+    /* the slideshow decides which message is current; the scroll only follows */
+    show(i);
+    lockUntil = performance.now() + 1500;
     if (!smooth || reduce) { jump(i); return; }
     if (wrap) {
       /* back to the first message: fade out, jump, fade in */
@@ -831,7 +861,7 @@ update();
       return;
     }
     track.scrollTo({ left: leftOf(cards[i]), behavior: "smooth" });
-    guard = setTimeout(() => { if (active !== i) jump(i); }, 1200);
+    guard = setTimeout(() => { if (Math.abs(track.scrollLeft - leftOf(cards[i])) > 4) jump(i); }, 1200);
   }
   function shape() {
     const mid = track.scrollLeft + track.clientWidth / 2;
@@ -845,7 +875,7 @@ update();
       c.style.opacity = String(1 - Math.min(a, 2.5) * 0.3);
       c.style.zIndex = String(10 - Math.round(a));
     });
-    show(best);
+    if (performance.now() > lockUntil) show(best);
   }
   let raf = 0;
   track.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; shape(); }); }, { passive: true });
@@ -933,93 +963,148 @@ update();
 <script>
 {
   const G = [
-    {src:"meditation.mp4", poster:"meditation-poster.jpg", video:true, s:"b", cat:"Meditation", cap:"A meditation session"},
-    {src:"gallery-02.jpg", s:"w", cat:"Yoga & breath", cap:"Seated stretch, arms overhead", kx:"-3%", ky:"2%"},
-    {src:"gallery-01.jpg", s:"t", cat:"Meditation", cap:"Group meditation", kx:"2%", ky:"-3%"},
-    {src:"gallery-04.jpg", s:"t", cat:"Yoga & breath", cap:"Tree pose", kx:"-2%", ky:"3%"},
-    {src:"gallery-05.jpg", s:"w", cat:"Meditation", cap:"Sitting together in meditation", kx:"3%", ky:"1%"},
-    {src:"gallery-03.jpg", s:"n", cat:"Yoga & breath", cap:"Stretching together", kx:"2%", ky:"2%"},
-    {src:"gallery-09.jpg", s:"n", cat:"Yoga & breath", cap:"Alternate-nostril breathing", kx:"-2%", ky:"-2%"},
-    {src:"gallery-06.jpg", s:"t", cat:"Workshops & events", cap:"Pranic healing workshop days", kx:"1%", ky:"-2%"},
-    {src:"gallery-07.jpg", s:"t", cat:"Workshops & events", cap:"In the news: cancer awareness workshop, 15 May 2024", ko:"50% 0%", kx:"0%", ky:"3%"},
-    {src:"gallery-08.jpg", s:"w", cat:"Meditation", cap:"A meditation gathering", kx:"-3%", ky:"-1%"},
-    {src:"gallery-10.jpg", s:"w", cat:"Meditation", cap:"Meditation with a women's group", kx:"2%", ky:"-2%"}
+    {src:"meditation.mp4", poster:"meditation-poster.jpg", video:true, cat:"Meditation", cap:"A meditation session"},
+    {src:"gallery-01.jpg", cat:"Meditation", cap:"Group meditation"},
+    {src:"gallery-02.jpg", cat:"Yoga & breath", cap:"Seated stretch, arms overhead"},
+    {src:"gallery-04.jpg", cat:"Yoga & breath", cap:"Tree pose"},
+    {src:"gallery-05.jpg", cat:"Meditation", cap:"Sitting together in meditation"},
+    {src:"gallery-03.jpg", cat:"Yoga & breath", cap:"Stretching together"},
+    {src:"gallery-09.jpg", cat:"Yoga & breath", cap:"Alternate-nostril breathing"},
+    {src:"gallery-08.jpg", cat:"Meditation", cap:"A meditation gathering"},
+    {src:"gallery-06.jpg", cat:"Workshops & events", cap:"Pranic healing workshop days"},
+    {src:"gallery-10.jpg", cat:"Meditation", cap:"Meditation with a women's group"},
+    {src:"gallery-07.jpg", cat:"Workshops & events", cap:"In the news: cancer awareness workshop, 15 May 2024"}
   ];
   const $ = id => document.getElementById(id);
-  const grid = $("pgGrid"), box = $("pgBox"), shot = $("pgShot");
+  const sec = $("gallery"), stage = $("pgStage"), strip = $("pgStrip"), box = $("pgBox"), shot = $("pgShot");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const cats = ["All", ...new Set(G.map(g => g.cat))];
-  let cat = "All", list = G, at = 0;
+  const DWELL = 5000, N = G.length;
 
-  grid.innerHTML = G.map((g, i) => `<button type="button" class="pg-t ${g.s}" data-i="${i}" data-cat="${g.cat}"
-    style="--kx:${g.kx || 0};--ky:${g.ky || 0};--kd:${16 + (i % 4) * 3}s;--ko:${g.ko || "50% 50%"};animation-delay:${(i % 6) * 60}ms"
-    aria-label="${g.video ? "Play video: " : "Open photo: "}${g.cap}">
-    ${g.video
-      ? `<video src="${g.src}" poster="${g.poster}" muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="pg-play"><i></i>Watch with sound</span>`
-      : `<img src="${g.src}" alt="${g.cap}" loading="lazy" decoding="async">`}
-    <span class="pg-cap"><b>${g.cap}</b><small>${g.cat}</small></span></button>`).join("");
-  const tiles = [...grid.children];
+  stage.insertAdjacentHTML("afterbegin", G.map((g, i) => g.video
+    ? `<div class="pg-slide" data-i="${i}"><img class="bg" src="${g.poster}" alt=""><video class="fg" src="${g.src}" poster="${g.poster}" muted playsinline preload="metadata"></video></div>`
+    : `<div class="pg-slide" data-i="${i}"><img class="bg" src="${g.src}" alt="" loading="lazy"><img class="fg" src="${g.src}" alt="${g.cap}" loading="lazy"></div>`).join(""));
+  strip.innerHTML = G.map((g, i) => `<button type="button" class="pg-th" data-i="${i}" aria-label="${g.video ? "Video: " : ""}${g.cap}"><img src="${g.video ? g.poster : g.src}" alt="" loading="lazy">${g.video ? '<span class="v"></span>' : ""}</button>`).join("");
+  const slides = [...stage.querySelectorAll(".pg-slide")], thumbs = [...strip.children];
+  const vid = stage.querySelector("video");
 
-  /* muted preview plays only while the tile is on screen */
-  const vid = grid.querySelector("video");
-  if (vid && !reduce) {
-    const vo = new IntersectionObserver(es => { es[0].isIntersecting ? vid.play().catch(() => {}) : vid.pause(); }, { threshold: 0.4 });
-    vo.observe(vid);
+  let at = -1, playing = !reduce, visible = false, hold = false, t0 = performance.now();
+
+  function show(i) {
+    i = (i + N) % N;
+    if (i === at) return;
+    at = i; t0 = performance.now();
+    const g = G[i];
+    slides.forEach((s, j) => s.classList.toggle("on", j === i));
+    thumbs.forEach((t, j) => t.classList.toggle("on", j === i));
+    const th = thumbs[i];
+    strip.scrollTo({ left: th.offsetLeft - (strip.clientWidth - th.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
+    $("pgNum").textContent = `${i + 1} / ${N}`;
+    const fill = () => { $("pgTheme").textContent = g.video ? g.cat + " · video" : g.cat; $("pgTitle").textContent = g.cap; sec.classList.remove("swap"); };
+    if (reduce || !$("pgTitle").textContent) fill(); else { sec.classList.add("swap"); setTimeout(fill, 300); }
+    $("pgSound").hidden = !g.video;
+    if (g.video) { vid.currentTime = 0; if (visible) vid.play().catch(() => {}); }
+    else if (vid) vid.pause();
+    $("pgBar").style.width = "0";
   }
 
-  function renderChips() {
-    $("pgChips").innerHTML = cats.map(c => `<button class="chip" type="button" aria-pressed="${c === cat}" data-c="${c}">${c}</button>`).join("");
-  }
-  $("pgChips").addEventListener("click", e => {
-    const b = e.target.closest(".chip"); if (!b) return;
-    cat = b.dataset.c; renderChips();
-    list = G.filter(g => cat === "All" || g.cat === cat);
-    tiles.forEach(t => {
-      const show = cat === "All" || t.dataset.cat === cat;
-      t.hidden = !show;
-      if (show) { t.style.animation = "none"; void t.offsetWidth; t.style.animation = ""; }
-    });
+  /* the video slide moves on when the video ends; photos after DWELL */
+  if (vid) vid.addEventListener("ended", () => { if (playing && !box.open) show(at + 1); });
+  $("pgSound").addEventListener("click", e => {
+    e.stopPropagation();
+    vid.muted = !vid.muted;
+    $("pgSound").textContent = vid.muted ? "Sound on" : "Sound off";
+    if (vid.paused) vid.play().catch(() => {});
   });
-  renderChips();
 
+  function setPlay(p) {
+    playing = p; t0 = performance.now();
+    $("pgPlay").textContent = p ? "❚❚" : "▶";
+    $("pgPlay").setAttribute("aria-label", p ? "Pause the slideshow" : "Play the slideshow");
+    if (!p) $("pgBar").style.width = "0";
+  }
+  $("pgPlay").addEventListener("click", () => setPlay(!playing));
+  $("pgPrev").addEventListener("click", () => show(at - 1));
+  $("pgNext").addEventListener("click", () => show(at + 1));
+  strip.addEventListener("click", e => { const t = e.target.closest(".pg-th"); if (t) show(+t.dataset.i); });
+  sec.addEventListener("keydown", e => {
+    if (box.open || e.target.closest("input,textarea")) return;
+    if (e.key === "ArrowRight" && e.target.closest(".pg-show,.pg-strip")) { e.preventDefault(); show(at + 1); }
+    if (e.key === "ArrowLeft" && e.target.closest(".pg-show,.pg-strip")) { e.preventDefault(); show(at - 1); }
+  });
+
+  /* swipe on the large picture */
+  let sx = null, moved = false;
+  stage.addEventListener("pointerdown", e => { sx = e.clientX; moved = false; });
+  stage.addEventListener("pointerup", e => {
+    if (sx === null) return;
+    const dx = e.clientX - sx; sx = null;
+    if (Math.abs(dx) > 50) { moved = true; show(at + (dx < 0 ? 1 : -1)); }
+  });
+  stage.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") hold = true; });
+  stage.addEventListener("pointerleave", () => { hold = false; });
+
+  const io = new IntersectionObserver(es => {
+    visible = es[0].isIntersecting;
+    if (vid && G[at] && G[at].video) visible ? vid.play().catch(() => {}) : vid.pause();
+  }, { threshold: 0.35 });
+  io.observe(stage);
+
+  let last = performance.now();
+  function tick(now) {
+    const dt = now - last; last = now;
+    const g = G[at];
+    const paused = !playing || hold || !visible || document.hidden || box.open || (g && g.video && vid && !vid.paused);
+    if (paused) t0 += dt;
+    else {
+      const p = (now - t0) / DWELL;
+      $("pgBar").style.width = Math.min(100, p * 100) + "%";
+      if (p >= 1) show(at + 1);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* full-size viewer */
+  let bi = 0;
   function fill(i) {
-    at = (i + list.length) % list.length;
-    const g = list[at];
+    bi = (i + N) % N;
+    const g = G[bi];
     shot.replaceChildren();
     if (g.video) {
       const v = document.createElement("video");
       v.src = g.src; v.poster = g.poster; v.controls = true; v.playsInline = true;
       shot.append(v); v.play().catch(() => {});
     } else {
-      const im = document.createElement("img");
-      im.src = g.src; im.alt = g.cap; shot.append(im);
+      const im = document.createElement("img"); im.src = g.src; im.alt = g.cap; shot.append(im);
     }
     $("pgBigCap").textContent = `${g.cap} · ${g.cat}`;
   }
-  grid.addEventListener("click", e => {
-    const t = e.target.closest(".pg-t"); if (!t) return;
-    const g = G[+t.dataset.i];
-    fill(list.indexOf(g));
+  stage.addEventListener("click", e => {
+    if (moved || e.target.closest(".pg-sound")) return;
     if (vid) vid.pause();
+    fill(at);
     if (typeof box.showModal === "function") box.showModal(); else box.setAttribute("open", "");
   });
   const close = () => { if (box.open) box.close ? box.close() : box.removeAttribute("open"); };
-  box.addEventListener("close", () => { shot.replaceChildren(); if (vid && !reduce) vid.play().catch(() => {}); });
+  box.addEventListener("close", () => { shot.replaceChildren(); show(bi); if (G[bi].video && visible) vid.play().catch(() => {}); });
   $("pgClose").addEventListener("click", close);
-  $("pgBPrev").addEventListener("click", () => fill(at - 1));
-  $("pgBNext").addEventListener("click", () => fill(at + 1));
+  $("pgBPrev").addEventListener("click", () => fill(bi - 1));
+  $("pgBNext").addEventListener("click", () => fill(bi + 1));
   box.addEventListener("click", e => { if (e.target === box) close(); });
   box.addEventListener("keydown", e => {
-    if (e.key === "ArrowRight") fill(at + 1);
-    if (e.key === "ArrowLeft") fill(at - 1);
+    if (e.key === "ArrowRight") fill(bi + 1);
+    if (e.key === "ArrowLeft") fill(bi - 1);
   });
-  let sx = null;
-  shot.addEventListener("pointerdown", e => { sx = e.clientX; });
+  let bx = null;
+  shot.addEventListener("pointerdown", e => { bx = e.clientX; });
   shot.addEventListener("pointerup", e => {
-    if (sx === null) return;
-    const dx = e.clientX - sx; sx = null;
-    if (Math.abs(dx) > 60) fill(at + (dx < 0 ? 1 : -1));
+    if (bx === null) return;
+    const dx = e.clientX - bx; bx = null;
+    if (Math.abs(dx) > 60) fill(bi + (dx < 0 ? 1 : -1));
   });
+
+  setPlay(playing);
+  show(0);
+  requestAnimationFrame(tick);
 }
 </script>
 </body>
